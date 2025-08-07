@@ -1,0 +1,50 @@
+{
+  "name": "web-service-1",
+  "version": "1.0.0",
+  "description": "A backend service for Virtual Account platform",
+  "main": "./src/app.ts",
+  "scripts": {
+    "test": "jest",
+    "dev": "cross-env NODE_ENV=development nodemon",
+    "build": "tsc -p . --outDir dist",
+    "start": "cross-env NODE_ENV=production node -r module-alias/register dist/src/app.js",
+    "seed": "ts-node -r tsconfig-paths/register prisma/seed/seed.ts",
+    "migrate": "npx prisma migrate dev",
+    "generate": "npx prisma generate",
+    "db:pull": "npx prisma db pull",
+    "db:push": "npx prisma db push",
+    "db:studio": "npx prisma studio"
+  },
+  "author": "Ciomas Adisatwa",
+  "license": "MIT",
+  "devDependencies": {
+    "@types/bcrypt": "^5.0.2",
+    "@types/cors": "^2.8.17",
+    "@types/express": "^4.17.21",
+    "@types/express-session": "^1.18.0",
+    "@types/jsonwebtoken": "^9.0.6",
+    "@types/node": "^20.11.24",
+    "cross-env": "^7.0.3",
+    "jest": "^29.7.0",
+    "nodemon": "^3.1.0",
+    "prisma": "^6.13.0",
+    "ts-node": "^10.9.2",
+    "tsconfig-paths": "^4.2.0",
+    "typescript": "^5.3.3"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^9.9.0",
+    "@prisma/client": "^6.13.0",
+    "bcrypt": "^5.1.1",
+    "cors": "^2.8.5",
+    "dotenv": "^16.4.5",
+    "express": "^4.18.3",
+    "express-session": "^1.18.0",
+    "jsonwebtoken": "^9.0.2",
+    "module-alias": "^2.2.3",
+    "zod": "^3.22.4"
+  },
+  "_moduleAliases": {
+    "@": "dist/src"
+  }
+}

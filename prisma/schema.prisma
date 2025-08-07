@@ -1,0 +1,49 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum Role {
+  Admin
+  User
+}
+
+model User {
+  user_id       String     @id @default(uuid())
+  name          String     @db.VarChar(100)
+  email         String     @unique
+  password      String
+  role          Role       @default(User)
+  company_id    String?    
+  company       Company?   @relation(fields: [company_id], references: [company_id], onDelete: SetNull)
+  created_at    DateTime   @default(now())
+  updated_at    DateTime   @default(now()) @updatedAt
+  
+  @@map("users")
+}
+
+model Company {
+  company_id   String   @id @default(uuid())
+  name         String
+  created_at   DateTime @default(now())
+  updated_at   DateTime @default(now()) @updatedAt
+
+  users        User[]
+  
+  @@map("companies")
+}
+
+model Product {
+  product_id       String     @id @default(uuid())
+  name            String
+  description     String?
+  price           Float
+  stock_quantity  Int        @default(0)
+  created_at      DateTime   @default(now())
+  updated_at      DateTime   @default(now()) @updatedAt
+  @@map("products")
+}
