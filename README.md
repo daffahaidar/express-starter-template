@@ -25,6 +25,9 @@ Template boilerplate untuk memulai project backend menggunakan Express.js, TypeS
 
 ```bash
 git clone https://github.com/daffahaidar/express-starter-template.git
+```
+
+```bash
 cd express-starter-template
 ```
 
