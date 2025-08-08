@@ -27,6 +27,7 @@ export async function loginController(req: Request, res: Response) {
     parseResult.data.password,
     existingUser.password
   );
+
   if (!isPasswordValid) {
     throw new BadRequestsException("Bad Request", "Password tidak cocok!");
   }

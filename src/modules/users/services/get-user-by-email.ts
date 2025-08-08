@@ -5,5 +5,10 @@ export async function getUserByEmail(email: string) {
     where: { email },
   });
 
+  // using raw query for demonstration purposes
+  // const user = await prismaClient.$queryRaw`
+  //   SELECT * FROM "User" WHERE email = ${email}
+  // `;
+
   return user;
 }
